@@ -16,7 +16,14 @@ if (!isObject(eventloot))
 package eventloot
 {
   function eventloot::setup() {
+    LiFx::registerCallback($LiFx::hooks::onDatablockLoad, RegisterCarryImages, eventloot);
     LiFx::registerCallback($LiFx::hooks::onMaterialsLoad, RegisterMaterials, eventloot);
+  }
+  // Movable object types' carried-object images, declared without ids so they stay out of
+  // the client's shared 40-id range (976-1015). Generated: see carryImages.cs.
+  function eventloot::RegisterCarryImages()
+  {
+    LiFx::loadRecursivelyInFolder("yolauncher/modpack/mods/LiFx/eventloot", "carryImages.cs");
   }
 
   function eventloot::RegisterMaterials() {
